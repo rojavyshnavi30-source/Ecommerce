@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.page-title-bar {
+    background-color: #0b5fa5;
+    padding: 10px;
+    position: relative;
+}
+.page-title-bar h3 {
+    color: #fff;
+    text-align: center;
+    margin: 0;
+}
+.page-title-bar .actions {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+}
+
+
+.slider {
+    width: 1000px;
+    overflow: hidden;
+    margin: 30px auto;
+    position: relative;
+    border: 1px solid #ddd;
+    padding: 10px 40px;
+    border-radius: 6px;
+}
+
+.track {
+    display: flex;
+    transition: transform 0.4s ease;
+}
+
+.item {
+    min-width: 225px;
+    margin-right: 20px;
+}
+
+.item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+
+.slider button {
+    position: absolute;
+    top: 45%;
+    background: red;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+}
+
+.slider .prev { left: 5px; }
+.slider .next { right: 5px; }
+
+ .back1{
+    border: 1px solid #dfd6d6;
+    border-radius: 5px;
+    margin: 10px 0 0 0 ;
+    padding:20px;
+}
+
+</style>
+
+<div class="container" style="max-width:1100px;">
+  <div class="back1">
+    <div class="page-title-bar mb-4">
+        <h3>Product Information</h3>
+        <div class="actions">
+            <a href="#" class="btn btn-sm btn-primary">Edit</a>
+            <a href="#" class="btn btn-sm btn-danger">Delete</a>
+        </div>
+    </div>
+
+
+    <h4 class="text-primary">Product Details</h4>
+    <p class="text-muted">Dashboard / Product Details</p>
+
+
+    <div class="alert alert-light border">
+        <strong class="text-primary">Product ID:</strong> {{ product.id }}
+    </div>
+
+
+    <div class="row">
+
+
+        <div class="col-md-4" style="margin-right: -25px;">
+            <div class="card p-3">
+
+                <img src="{{ product.image.url }}" class="img-fluid mb-3">
+
+                <div class="d-flex justify-content-between">
+                    <img src="{{ product.image.url }}" width="90" height="100">
+                    <img src="{{ product.image.url }}" width="90" height="100">
+                    <img src="{{ product.image.url }}" width="90" height="100">
+                </div>
+
+                <hr>
+
+                <div class="d-flex align-items-center">
+                    <div>
+                        <p class="fw-bold text-primary mb-0">Barcode / QR Code</p>
+                        <small class="text-muted">Auto-generated</small>
+                    </div>
+                    <img src="{{ product.qr_image.url }}" width="180" class="ms-auto">
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-8">
+            <div class="card p-4" style="width:700px;">
+
+                <p><strong class="text-primary">Product Name:</strong> {{ product.product_name }}</p>
+                <hr>
+
+                <h5>{{ product.Product_Name }}</h5>
+                <p class="text-muted">{{ product.product_short_description }}</p>
+
+                <hr>
+
+                <h6 class="text-primary fw-bold">Product Full Description</h6>
+                <p>{{ product.product_full_description }}</p>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="fw-bold text-primary">Product Type</label>
+                        <select class="form-select">
+                            <option>{{ product.product_type }}</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="fw-bold text-primary">Brand</label>
+                        <select class="form-select">
+                            <option>{{ product.brand_manufacturer }}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr>
+
+                <p><strong class="text-primary">Base Price:</strong> ₹{{ product.final_price }}</p>
+                  <hr>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong class="text-primary">Selling Price:</strong> ₹{{ product.selling_price }}</p>
+                    </div>
+                    <div class="col-md-6 border-start">
+                        <p><strong class="text-primary">Discount Type:</strong> {{ product.discount_type }}</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5><strong class="text-primary">Final Price:</strong> ₹{{ product.final_price }}</h5>
+                    </div>
+                    <div class="col-md-6 border-start">
+                        <p><strong class="text-primary">Tax:</strong> {{ product.tax_percentage }}%</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card p-4 mt-4">
+        <h6 class="fw-bold text-primary">Product Content</h6>
+        <hr>
+        <p class="text-muted">{{ product.product_full_description }}</p>
+    </div>
+
+
+    <h6 class="fw-bold text-primary mt-4">Gallery Images</h6>
+
+    <div class="slider">
+        <button class="prev" onclick="prev()">‹</button>
+
+        <div class="track" id="track">
+            <div class="item"><img src="{{ product.image.url }}"></div>
+            <div class="item"><img src="{{ product.image.url }}"></div>
+            <div class="item"><img src="{{ product.image.url }}"></div>
+            <div class="item"><img src="{{ product.image.url }}"></div>
+            <div class="item"><img src="{{ product.image.url }}"></div>
+            <div class="item"><img src="{{ product.image.url }}"></div>
+            <div class="item"><img src="{{ product.image.url }}"></div>
+        </div>
+
+        <button class="next" onclick="next()">›</button>
+    </div>
+
+
+    <div class="card p-4 mt-4">
+        <div class="row">
+            <div class="col-md-6">
+                <strong class="text-primary">Video URL:</strong>
+                <p class="text-muted">N/A</p>
+            </div>
+            <div class="col-md-6 border-start">
+                <strong class="text-primary">Documents:</strong><br>
+                <input class="btn btn-outline-secondary btn-sm" type="file" style="width:100px;"></input>
+                <input class="btn btn-outline-secondary btn-sm" type="file" style="width:100px;"></input>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+const track = document.getElementById("track");
+const items = document.querySelectorAll(".item");
+
+const visibleItems = 4;
+const totalItems = items.length;
+const itemWidth = items[0].offsetWidth + 20;
+
+let currentIndex = 0;
+
+function next() {
+    if (currentIndex < totalItems - visibleItems) {
+        currentIndex++;
+        track.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+    }
+}
+
+function prev() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        track.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+    }
+}
+</script>
+
+</div>
+
+{% endblock %}

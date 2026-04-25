@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Doctor</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #0d2b4f;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #cfe6ff;
+        }
+
+        .topbar {
+            padding: 15px 30px;
+            border-bottom: 1px solid #5aa9ff;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .topbar h2 {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .nav-links span {
+            margin-left: 30px;
+            cursor: pointer;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            border-right: 1px solid #5aa9ff;
+            padding: 20px;
+        }
+
+        .sidebar div {
+            padding: 10px 0;
+            border-bottom: 1px solid #244f80;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .profile-box {
+            border: 1px solid #5aa9ff;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            background-color: #244f80;
+            border-radius: 5px;
+            margin-right: 20px;
+        }
+
+        .form-box {
+            border: 1px solid #5aa9ff;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            padding: 8px;
+            background-color: transparent;
+            border: 1px solid #5aa9ff;
+            color: #cfe6ff;
+        }
+
+        .button-group {
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: 1px solid #5aa9ff;
+            background: transparent;
+            color: #cfe6ff;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .delete {
+            margin-top: 30px;
+            border-top: 1px solid #5aa9ff;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <h2>EDIT DOCTOR</h2>
+    <div class="nav-links">
+        <span>DASHBOARD</span>
+        <span>DOCTORS</span>
+        <span>APPOINTMENTS</span>
+        <span>PATIENTS</span>
+        <span>REPORTS</span>
+        <span>ADMIN</span>
+    </div>
+</div>
+
+<div class="container">
+    <div class="sidebar">
+        <div>Dashboard</div>
+        <div>Doctors</div>
+        <div>Appointments</div>
+        <div>Patients</div>
+        <div>Reports</div>
+        <div>Settings</div>
+    </div>
+
+    <div class="content">
+        <h3>EDIT DOCTOR</h3>
+
+        <div class="profile-box">
+            <div class="profile-img"></div>
+            <div>
+                <h3>Dr. John Doe</h3>
+                <p>Cardiologist</p>
+                <p>johndoe@email.com</p>
+            </div>
+        </div>
+
+        <div class="form-box">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name:</label>
+                    <input type="text" value="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label>Specialty:</label>
+                    <select>
+                        <option>Cardiologist</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email Address:</label>
+                    <input type="email" value="johndoe@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Clinic/Hospital:</label>
+                    <input type="text" value="Heart Care Hospital">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Phone Number:</label>
+                    <input type="text" value="(123) 456-7890">
+                </div>
+
+                <div class="form-group">
+                    <label>Years of Experience:</label>
+                    <input type="text" value="10">
+                </div>
+
+                <div class="form-group">
+                    <label>Consultation Fee:</label>
+                    <input type="text" value="$ 200">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Status:</label>
+                    <select>
+                        <option>Active</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Specialty:</label>
+                    <input type="text" value="Heart Care Hospital">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn">SAVE CHANGES</button>
+                <button class="btn">CANCEL</button>
+            </div>
+
+            <div class="delete">
+                <button class="btn">DELETE DOCTOR</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
